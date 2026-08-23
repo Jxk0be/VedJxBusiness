@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Heating &amp; Air — Knoxville HVAC</title>
+<style>
+  :root { --ink:#1b2027; --muted:#5d6772; --line:#dfe4e9; --brand:#0e4c6b; }
+  * { box-sizing:border-box }
+  body { margin:0; font:16px/1.6 "Helvetica Neue",Arial,sans-serif; color:var(--ink) }
+  header { background:var(--brand); color:#fff; padding:28px 20px }
+  header div, main { max-width:680px; margin:0 auto }
+  header h1 { margin:0 0 4px; font-size:22px; letter-spacing:.01em }
+  header p { margin:0; opacity:.85; font-size:14px }
+  main { padding:32px 20px 64px }
+  h2 { font-size:19px; margin:0 0 6px }
+  .lede { color:var(--muted); margin:0 0 24px }
+  form { border:1px solid var(--line); border-radius:6px; padding:20px }
+  label { display:block; font-size:13px; font-weight:600; margin:14px 0 5px }
+  label:first-of-type { margin-top:0 }
+  input, textarea { width:100%; padding:9px 11px; border:1px solid var(--line);
+                    border-radius:4px; font:inherit; color:inherit }
+  textarea { min-height:96px; resize:vertical }
+  button { margin-top:16px; background:var(--brand); color:#fff; border:0;
+           border-radius:4px; padding:11px 22px; font:inherit; font-weight:600; cursor:pointer }
+  button:disabled { opacity:.6; cursor:default }
+  footer { border-top:1px solid var(--line); margin-top:36px; padding-top:16px;
+           color:var(--muted); font-size:13px }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Volunteer Heating &amp; Air</h1>
+    <p>Knoxville, Farragut, Maryville and the surrounding towns · Licensed and insured</p>
+  </div>
+</header>
+
+<main>
+  <h2>Request service</h2>
+  <p class="lede">
+    Tell us what is going on and we will get back to you. This page is the demo
+    harness for the capture snippet — the form below has no styling of its own,
+    which is the point: the snippet inherits whatever the site already looks like.
+  </p>
+
+  <!--
+    The only two things a client site needs: data-leadline on the form, and the
+    script tag at the bottom. No framework, no build step, no per-client code.
+  -->
+  <form data-leadline>
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" autocomplete="name">
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email">
+
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel">
+
+    <label for="message">What is going on?</label>
+    <textarea id="message" name="message"
+              placeholder="Upstairs AC is blowing warm air and it is 94 out."></textarea>
+
+    <button type="submit">Send request</button>
+  </form>
+
+  <footer>
+    Fictional company. Used to develop against realistic data.
+  </footer>
+</main>
+
+<script
+  src="http://localhost:3000/f.js"
+  data-site-key="398ccb2506a77194e2d24573550762742261"></script>
+
+</body>
+</html>

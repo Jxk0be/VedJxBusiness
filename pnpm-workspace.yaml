@@ -1,0 +1,14 @@
+packages:
+  - "shared"
+  - "api"
+  - "worker"
+  - "dash"
+  - "app"
+
+allowBuilds:
+  esbuild: true
+
+# pnpm re-checks node_modules before every `pnpm run` and wants to recreate the
+# whole tree when workspace settings change. On Windows that trips over locked
+# symlinks; run `pnpm install` yourself after changing dependencies.
+verifyDepsBeforeRun: false

@@ -1,0 +1,315 @@
+/* Designed at 390px. The desktop version is what happens to the phone layout
+   when the window is wider, which is the right way round for a screen that
+   gets opened one-handed in a truck.
+
+   Brand colour comes from business_profiles at runtime and is written onto
+   --brand, so this feels like their software rather than mine. */
+
+:root {
+  --brand: #0e4c6b;
+  --brand-ink: #ffffff;
+  --ink: #14181c;
+  --ink-soft: #4b5560;
+  --line: #e2e6ea;
+  --paper: #ffffff;
+  --sunk: #f4f6f8;
+  --ok: #1f6b4a;
+  --warn: #8a5b00;
+  --hot: #a3271f;
+  --r: 10px;
+  --tap: 44px; /* nothing tappable is ever smaller than this */
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--sunk);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+button { font: inherit; color: inherit; }
+
+.shell { max-width: 560px; margin: 0 auto; padding: 0 14px 60px; }
+
+/* ---------- header ---------- */
+.top {
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: calc(14px + env(safe-area-inset-top)) 14px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.top img { height: 30px; max-width: 150px; object-fit: contain; }
+.top h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.top .who { margin-left: auto; font-size: 13px; opacity: 0.85; }
+
+/* ---------- sections ---------- */
+section { margin: 14px 0; }
+h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: 0 0 8px 2px;
+  font-weight: 700;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.card + .card { margin-top: 10px; }
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 0; }
+.row .grow { flex: 1; min-width: 0; }
+.row .name { font-weight: 650; }
+.row .meta { color: var(--ink-soft); font-size: 14px; }
+.row .meta.tight { font-size: 13px; }
+
+/* ---------- one-tap actions ---------- */
+.acts { display: flex; gap: 8px; padding: 0 14px 12px; flex-wrap: wrap; }
+.act {
+  min-height: var(--tap);
+  flex: 1 1 auto;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.act:active { background: var(--sunk); }
+.act.call { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); text-decoration: none; }
+.act.won { color: var(--ok); }
+.act.lost { color: var(--ink-soft); }
+.act:disabled { opacity: 0.45; }
+
+/* ---------- badges ---------- */
+.tag {
+  display: inline-block;
+  /* Two badges on one row — "emergency" next to "won" — render with no gap
+     between them, because Vue strips the whitespace between adjacent elements.
+     A margin rather than a &nbsp; in every template. */
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--sunk);
+  color: var(--ink-soft);
+  vertical-align: 1px;
+}
+.tag.hot { background: #fdecea; color: var(--hot); }
+.tag.warm { background: #fdf6e7; color: var(--warn); }
+.tag.ok { background: #eaf5ef; color: var(--ok); }
+
+/* ---------- the number ---------- */
+.number {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-radius: var(--r);
+  padding: 18px;
+}
+.number .big {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.number .cap { font-size: 13px; opacity: 0.85; }
+.number .grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 12px;
+}
+.number .grid b { display: block; font-size: 19px; font-weight: 700; }
+.number .grid span { font-size: 12px; opacity: 0.85; }
+
+/* ---------- empty ---------- */
+.empty {
+  text-align: center;
+  padding: 26px 16px;
+  color: var(--ink-soft);
+}
+.empty strong { display: block; font-size: 17px; color: var(--ink); margin-bottom: 3px; }
+
+/* ---------- filters ---------- */
+.filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; }
+.filters button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filters button.on { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+
+/* ---------- sheet ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 18, 0.45);
+  display: flex;
+  align-items: flex-end;
+  z-index: 20;
+}
+.sheet {
+  background: var(--paper);
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 14px 14px 0 0;
+  padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+  margin: 0 auto;
+  max-width: 560px;
+}
+.sheet header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  padding: 14px 0 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet header h3 { margin: 0; font-size: 19px; }
+.sheet header button {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  min-height: var(--tap);
+}
+.bubble {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.bubble.them { background: var(--sunk); }
+.bubble.us { background: #eef4f8; }
+.bubble .who { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+.shots { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0; }
+.shots img { height: 120px; border-radius: 8px; border: 1px solid var(--line); }
+
+/* ---------- settings ---------- */
+details.settings summary {
+  cursor: pointer;
+  padding: 14px;
+  font-weight: 650;
+  list-style: none;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+}
+details.settings summary::-webkit-details-marker { display: none; }
+details.settings summary::after { content: '▾'; margin-left: auto; color: var(--ink-soft); }
+details.settings[open] summary::after { content: '▴'; }
+.setting {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.setting .grow { flex: 1; }
+.setting .why { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.switch { width: 52px; height: 31px; flex: 0 0 52px; position: relative; }
+.switch input { opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.switch span {
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  border-radius: 999px;
+  transition: background 0.15s;
+  pointer-events: none;
+}
+.switch span::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 25px;
+  height: 25px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+.switch input:checked + span { background: var(--ok); }
+.switch input:checked + span::after { transform: translateX(21px); }
+
+input[type='text'], input[type='email'], input[type='number'], textarea {
+  font: inherit;
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- sign in ---------- */
+.gate { max-width: 380px; margin: 12vh auto; padding: 0 18px; text-align: center; }
+.gate h1 { font-size: 22px; margin: 0 0 6px; }
+.gate p { color: var(--ink-soft); margin: 0 0 18px; }
+.gate .act { width: 100%; background: var(--brand); border-color: var(--brand); color: var(--brand-ink); margin-top: 10px; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  z-index: 30;
+  max-width: 92vw;
+}
+
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ok);
+  color: #fff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

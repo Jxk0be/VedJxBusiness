@@ -1,0 +1,43 @@
+{
+  "name": "leadline",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Multi-tenant lead layer for local service business websites",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "node scripts/preflight.cjs && pnpm --filter ./api dev",
+    "dev:worker": "node scripts/preflight.cjs && pnpm --filter ./worker dev",
+    "dev:dash": "node scripts/preflight.cjs && pnpm --filter ./dash dev",
+    "dev:app": "node scripts/preflight.cjs && pnpm --filter ./app dev",
+    "build": "pnpm -r build",
+    "typecheck": "tsc --noEmit && pnpm -r typecheck",
+    "test": "node scripts/preflight.cjs && vitest run",
+    "test:watch": "node scripts/preflight.cjs && vitest",
+    "db:push": "node scripts/preflight.cjs && tsx scripts/db-push.ts",
+    "db:reset": "node scripts/preflight.cjs && tsx scripts/db-push.ts --reset",
+    "seed": "node scripts/preflight.cjs && tsx scripts/seed.ts",
+    "onboard": "node scripts/preflight.cjs && tsx scripts/onboard.ts",
+    "onboard:domain": "node scripts/preflight.cjs && tsx scripts/onboard-domain.ts",
+    "verify:domain": "node scripts/preflight.cjs && tsx scripts/verify-domain.ts",
+    "mail:test": "node scripts/preflight.cjs && tsx scripts/send-test-email.ts",
+    "build:snippet": "node scripts/preflight.cjs && tsx scripts/build-snippet.ts",
+    "draft:preview": "node scripts/preflight.cjs && tsx scripts/draft-preview.ts",
+    "report:preview": "node scripts/preflight.cjs && tsx scripts/report-preview.ts",
+    "quote:simulate": "node scripts/preflight.cjs && tsx scripts/quote-simulate.ts",
+    "app:link": "node scripts/preflight.cjs && tsx scripts/app-link.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5",
+    "esbuild": "^0.28.2"
+  }
+}

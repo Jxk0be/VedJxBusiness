@@ -1,0 +1,17 @@
+# Supabase CLI config. `supabase start` needs Docker; this repo does not
+# require it — scripts/db-push.ts applies supabase/migrations/*.sql over
+# DATABASE_URL against any Postgres, local or hosted.
+project_id = "leadline"
+
+[db]
+port = 54322
+major_version = 17
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+
+[studio]
+enabled = true
+port = 54323
